@@ -195,12 +195,19 @@ tutorial/runbook_llm.html</code></pre>
 
     <section id="exercicios">
       <h2>8. Exercícios</h2>
+      <p>Faça os exercícios a partir da <strong>raiz do projeto</strong>. Nos exemplos abaixo, as perguntas são digitadas no <strong>Terminal</strong>, depois de <code>python3 src/exemplo_llm.py</code>.</p>
+      <h3>Exercício 1 — Faça perguntas pelo Terminal</h3>
+      <p>Execute um comando por vez:</p>
+      <pre><code>python3 src/exemplo_llm.py "O que é inteligência artificial?"
+python3 src/exemplo_llm.py "O que é um prompt?"
+python3 src/exemplo_llm.py "Para que serve uma LLM?"</code></pre>
+      <p>As perguntas aparecem na saída, mas a explicação principal permanece igual porque este laboratório ainda usa uma resposta fixa simulada. Esse é o comportamento que você deve identificar.</p>
+      <h3>Exercícios 2 a 5 — Altere os arquivos</h3>
       <ol>
-        <li>Execute o programa com três perguntas diferentes e identifique o que permanece igual na resposta.</li>
-        <li>Altere a instrução em <code>construir_prompt</code> para pedir uma resposta em tópicos.</li>
-        <li>Acrescente ao prompt a frase “Use uma analogia do cotidiano”.</li>
-        <li>Crie um teste para confirmar que essa nova instrução aparece no prompt.</li>
-        <li>Modifique a resposta simulada e observe qual teste falha antes de atualizar o comportamento esperado.</li>
+        <li>Abra <code>src/exemplo_llm.py</code> em um editor e altere a instrução da função <code>construir_prompt</code> para pedir uma resposta em tópicos.</li>
+        <li>No mesmo arquivo e função, acrescente ao prompt a frase “Use uma analogia do cotidiano”.</li>
+        <li>Abra <code>tests/test_exemplo_llm.py</code> e crie um teste para confirmar que a nova instrução aparece no prompt.</li>
+        <li>Em <code>src/exemplo_llm.py</code>, modifique o texto fixo de <code>simular_resposta</code>. Depois execute <code>python3 -m unittest discover -s tests -v</code> e observe qual teste falha antes de atualizar o resultado esperado.</li>
       </ol>
       <p class="note"><strong>Regra prática:</strong> ao mudar um comportamento, escreva ou ajuste primeiro o teste que demonstra o resultado desejado; veja-o falhar; só então altere o código.</p>
     </section>

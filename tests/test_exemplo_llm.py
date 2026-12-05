@@ -27,6 +27,31 @@ class SimularRespostaTest(unittest.TestCase):
         self.assertIn("SIMULAÇÃO LOCAL", resposta)
         self.assertIn("não foi gerada por uma LLM real", resposta)
 
+    def test_responde_sobre_llm(self):
+        resposta = simular_resposta("Pergunta: Para que serve uma LLM?")
+
+        self.assertIn("modelo de linguagem", resposta)
+        self.assertIn("resumir textos", resposta)
+
+    def test_responde_sobre_prompt_sem_confundir_com_llm(self):
+        resposta = simular_resposta("Pergunta: O que é um prompt?")
+
+        self.assertIn("instrução", resposta)
+        self.assertIn("pedido claro", resposta)
+        self.assertNotIn("prevê quais palavras", resposta)
+
+    def test_responde_sobre_inteligencia_artificial_independente_de_maiusculas(self):
+        resposta = simular_resposta("Pergunta: O que é INTELIGÊNCIA ARTIFICIAL?")
+
+        self.assertIn("máquinas", resposta)
+        self.assertIn("reconhecer padrões", resposta)
+
+    def test_pergunta_desconhecida_explica_limite_da_simulacao(self):
+        resposta = simular_resposta("Pergunta: bla")
+
+        self.assertIn("não tenho uma resposta predefinida", resposta)
+        self.assertIn("LLM, prompt ou inteligência artificial", resposta)
+
 
 class MainTest(unittest.TestCase):
     def test_sem_argumentos_usa_pergunta_padrao_e_exibe_secoes(self):

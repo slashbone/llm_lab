@@ -2,7 +2,7 @@
 
 Um ambiente mínimo para aprender o fluxo básico de uso de um *Large Language Model* (LLM) sem conta, internet, chave de API ou custo.
 
-> **Importante:** o exemplo usa uma resposta simulada e determinística. Ele não executa nem consulta uma LLM real.
+> **Importante:** o exemplo usa respostas simuladas e predefinidas para alguns temas. Ele não executa nem consulta uma LLM real.
 
 ## Pré-requisito
 
@@ -28,7 +28,7 @@ Ou envie sua própria pergunta:
 python3 src/exemplo_llm.py "Explique o que é um prompt"
 ```
 
-O programa mostra três etapas: a pergunta original, o prompt montado e uma resposta simulada. Em uma aplicação real, a função `simular_resposta` seria substituída por uma chamada a um modelo ou API.
+O programa mostra três etapas: a pergunta original, o prompt montado e uma resposta simulada. A simulação reconhece LLM, prompt e inteligência artificial; outros assuntos recebem uma explicação sobre esse limite. Em uma aplicação real, a função `simular_resposta` seria substituída por uma chamada a um modelo ou API.
 
 ## Testes
 

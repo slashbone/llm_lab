@@ -217,7 +217,8 @@ if not pergunta_limpa:
     raise ValueError("A pergunta não pode estar vazia.")</code></pre>
       <p><code>strip()</code> remove espaços no começo e no fim. O <code>if</code> impede que o programa aceite apenas espaços como pergunta.</p>
       <h3><code>simular_resposta(prompt)</code></h3>
-      <p>Representa o local onde ocorreria a comunicação com um modelo. Aqui ela ignora o prompt e devolve uma explicação fixa, marcada de maneira visível como simulação.</p>
+      <p>Representa o local onde ocorreria a comunicação com um modelo. Aqui ela procura palavras-chave no prompt e escolhe uma resposta predefinida sobre LLM, prompt ou inteligência artificial. Se não reconhecer o tema, explica o limite da simulação.</p>
+      <p class="warning"><strong>Isso ainda não é inteligência artificial:</strong> o programa apenas compara palavras e seleciona textos escritos previamente. Ele não cria uma resposta nova nem compreende a pergunta como uma LLM real.</p>
       <h3><code>main(argv)</code></h3>
       <p>Lê a pergunta informada no terminal, usa um valor padrão quando não há argumentos, chama as duas funções e imprime o resultado. O retorno <code>0</code> informa ao sistema operacional que a execução terminou normalmente.</p>
       <p class="note">Separar responsabilidades torna o código mais fácil de compreender, testar e trocar. Para adotar uma API real no futuro, a principal mudança ficará concentrada na função de resposta.</p>
@@ -259,8 +260,8 @@ if not pergunta_limpa:
       <pre><code>python3 src/exemplo_llm.py "O que é inteligência artificial?"
 python3 src/exemplo_llm.py "O que é um prompt?"
 python3 src/exemplo_llm.py "Para que serve uma LLM?"</code></pre>
-      <p>As perguntas aparecem na saída, mas a explicação principal permanece igual porque este laboratório ainda usa uma resposta fixa simulada. Esse é o comportamento que você deve identificar.</p>
-      <p><strong>Verificação:</strong> em cada execução, confira se sua pergunta aparece em <strong>PERGUNTA</strong> e em <strong>PROMPT ENVIADO</strong>.</p>
+      <p>Agora cada tema conhecido recebe uma explicação predefinida diferente. Experimente também <code>python3 src/exemplo_llm.py "bla"</code>: o programa deverá informar que não possui resposta predefinida para esse assunto.</p>
+      <p><strong>Verificação:</strong> confira se a pergunta aparece em <strong>PERGUNTA</strong> e <strong>PROMPT ENVIADO</strong>, e compare as respostas específicas dos três temas com o aviso exibido para <code>bla</code>.</p>
       <h3>Exercícios 2 a 5 — Altere os arquivos</h3>
       <div class="step"><h3>2 — Peça uma resposta em tópicos</h3><p><strong>Onde:</strong> editor, arquivo <code>src/exemplo_llm.py</code>, função <code>construir_prompt</code>.</p><p><strong>Ação:</strong> acrescente “Organize a resposta em três tópicos.” à instrução.</p><p><strong>Verificação:</strong> execute novamente o programa e procure a nova frase em <strong>PROMPT ENVIADO</strong>.</p></div>
       <div class="step"><h3>3 — Peça uma analogia</h3><p><strong>Onde:</strong> no mesmo arquivo e função.</p><p><strong>Ação:</strong> acrescente “Use uma analogia do cotidiano.”</p><p><strong>Verificação:</strong> execute o programa e confirme que as duas novas instruções aparecem no prompt.</p></div>
@@ -279,8 +280,8 @@ python3 src/exemplo_llm.py "Para que serve uma LLM?"</code></pre>
       <p>Você provavelmente está em outra pasta. Navegue até a raiz do projeto antes de executar o comando.</p>
       <h3>Os testes mostram <code>FAILED</code> ou <code>ERROR</code></h3>
       <p>Leia o nome do teste e a última mensagem do erro. Confirme se o código foi salvo e se você executou o comando na raiz. Desfaça a última alteração pequena para localizar a causa.</p>
-      <h3>A resposta não muda com a pergunta</h3>
-      <p>Isso é intencional: a função atual é uma simulação fixa. Uma LLM real só será usada quando essa função for substituída por uma integração externa.</p>
+      <h3>O programa diz que não possui resposta predefinida</h3>
+      <p>A simulação reconhece apenas os temas LLM, prompt e inteligência artificial. Reformule a pergunta usando um desses termos. Esse limite é intencional e demonstra a diferença entre regras locais e uma LLM real.</p>
     </section>
 
     <section id="api">

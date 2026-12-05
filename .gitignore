@@ -1,0 +1,16 @@
+# Credenciais locais
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Arquivos do sistema e ferramentas
+.DS_Store
+.idea/
+.vscode/
+.superpowers/

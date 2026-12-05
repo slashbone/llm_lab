@@ -1,0 +1,2 @@
+# Este laboratório usa somente a biblioteca padrão do Python.
+# Não há pacotes externos para instalar.

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Runbook introdutório para aprender os fundamentos de LLMs com um exemplo Python local.">
+  <title>Laboratório LLM — Runbook para iniciantes</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --ink: #172033;
+      --muted: #586174;
+      --primary: #3758c8;
+      --primary-dark: #253b8f;
+      --accent: #dff3ed;
+      --warning: #fff1cc;
+      --border: #dbe1ec;
+      --code: #111827;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font: 17px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    header {
+      padding: 4.5rem 1.5rem 3.5rem;
+      color: white;
+      background: linear-gradient(135deg, #182654, var(--primary));
+    }
+    header div, main, footer { max-width: 920px; margin: auto; }
+    header p { max-width: 700px; font-size: 1.15rem; opacity: .9; }
+    h1 { margin: 0 0 1rem; font-size: clamp(2rem, 6vw, 3.6rem); line-height: 1.08; }
+    h2 { margin-top: 0; color: var(--primary-dark); font-size: 1.85rem; }
+    h3 { margin-top: 2rem; }
+    main { padding: 2rem 1.25rem 4rem; }
+    section, nav {
+      margin: 1.4rem 0;
+      padding: clamp(1.3rem, 4vw, 2.3rem);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(30, 45, 85, .06);
+    }
+    nav ul { columns: 2; padding-left: 1.25rem; }
+    a { color: var(--primary); }
+    code { padding: .15rem .35rem; background: #edf0f7; border-radius: 5px; }
+    pre {
+      overflow-x: auto;
+      padding: 1.1rem;
+      color: #e7edf8;
+      background: var(--code);
+      border-radius: 10px;
+      font-size: .92rem;
+      line-height: 1.5;
+    }
+    pre code { padding: 0; color: inherit; background: transparent; }
+    .note, .warning {
+      padding: 1rem 1.2rem;
+      border-left: 5px solid #2a8c75;
+      background: var(--accent);
+      border-radius: 8px;
+    }
+    .warning { border-color: #d39a18; background: var(--warning); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
+    .card { padding: 1rem; border: 1px solid var(--border); border-radius: 10px; }
+    .card h3 { margin-top: 0; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: .75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--primary-dark); }
+    footer { padding: 1rem 1.25rem 3rem; color: var(--muted); }
+    @media (max-width: 620px) { nav ul { columns: 1; } table { font-size: .9rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <p>Laboratório local • nível iniciante • sem custos</p>
+      <h1>Primeiros passos com LLMs</h1>
+      <p>Um runbook prático para entender o vocabulário essencial, executar um fluxo simulado e construir uma base segura antes de usar uma API real.</p>
+    </div>
+  </header>
+
+  <main>
+    <nav aria-label="Índice do tutorial">
+      <h2>Roteiro</h2>
+      <ul>
+        <li><a href="#objetivo">Objetivo do laboratório</a></li>
+        <li><a href="#conceitos">Conceitos essenciais</a></li>
+        <li><a href="#preparacao">Preparação</a></li>
+        <li><a href="#execucao">Primeira execução</a></li>
+        <li><a href="#codigo">Código explicado</a></li>
+        <li><a href="#limites">Limitações e segurança</a></li>
+        <li><a href="#plano">Plano de estudo</a></li>
+        <li><a href="#exercicios">Exercícios</a></li>
+        <li><a href="#problemas">Solução de problemas</a></li>
+        <li><a href="#api">Próximo passo: API real</a></li>
+      </ul>
+    </nav>
+
+    <section id="objetivo">
+      <h2>1. Objetivo do laboratório</h2>
+      <p>Você verá o caminho básico usado por quase toda aplicação com LLM:</p>
+      <ol>
+        <li>a pessoa fornece uma pergunta;</li>
+        <li>o programa transforma essa pergunta em um prompt;</li>
+        <li>o prompt seria enviado ao modelo;</li>
+        <li>o programa apresenta a resposta.</li>
+      </ol>
+      <p class="note"><strong>Neste laboratório, a etapa 3 é simulada.</strong> Isso permite estudar o fluxo sem criar conta, instalar bibliotecas ou gastar créditos.</p>
+    </section>
+
+    <section id="conceitos">
+      <h2>2. Conceitos essenciais</h2>
+      <div class="cards">
+        <article class="card"><h3>LLM</h3><p>Modelo treinado com grandes volumes de texto para reconhecer padrões e produzir linguagem. Em termos simples, ele prevê sequências prováveis de tokens.</p></article>
+        <article class="card"><h3>Prompt</h3><p>Texto enviado ao modelo. Pode conter instrução, contexto, exemplos e a pergunta que desejamos responder.</p></article>
+        <article class="card"><h3>Token</h3><p>Unidade de texto processada pelo modelo. Pode ser uma palavra inteira, parte dela ou um sinal de pontuação.</p></article>
+        <article class="card"><h3>Contexto</h3><p>Informações disponíveis ao modelo naquele pedido. Existe um limite para quantos tokens cabem no contexto.</p></article>
+        <article class="card"><h3>Temperatura</h3><p>Parâmetro que normalmente controla a variação. Valores baixos tendem a respostas mais previsíveis; altos, mais variadas.</p></article>
+        <article class="card"><h3>Alucinação</h3><p>Resposta convincente, porém incorreta ou inventada. Uma LLM gera texto provável; ela não garante a verdade.</p></article>
+      </div>
+      <h3>Um prompt um pouco melhor</h3>
+      <pre><code>Você é um professor paciente.
+Explique o conceito em português do Brasil.
+Use no máximo três frases e dê um exemplo simples.
+
+Pergunta: O que é uma LLM?</code></pre>
+      <p>Instruções claras sobre papel, idioma, formato e tamanho reduzem ambiguidades. Elas não eliminam erros factuais.</p>
+    </section>
+
+    <section id="preparacao">
+      <h2>3. Preparação</h2>
+      <p>Abra um terminal na pasta raiz do projeto e confira o Python:</p>
+      <pre><code>python3 --version</code></pre>
+      <p>Use Python 3.10 ou superior. Este projeto não precisa instalar pacotes: o arquivo <code>requirements.txt</code> existe apenas para tornar isso explícito.</p>
+      <p>Confira a estrutura principal:</p>
+      <pre><code>src/exemplo_llm.py
+tests/test_exemplo_llm.py
+tutorial/runbook_llm.html</code></pre>
+    </section>
+
+    <section id="execucao">
+      <h2>4. Primeira execução</h2>
+      <p>Execute com a pergunta padrão:</p>
+      <pre><code>python3 src/exemplo_llm.py</code></pre>
+      <p>Depois experimente uma pergunta própria:</p>
+      <pre><code>python3 src/exemplo_llm.py "Explique o que é um prompt"</code></pre>
+      <p>A saída é dividida em <strong>PERGUNTA</strong>, <strong>PROMPT ENVIADO</strong> e <strong>RESPOSTA SIMULADA</strong>. Essa separação ajuda a visualizar cada parte do fluxo.</p>
+      <h3>Execute os testes</h3>
+      <pre><code>python3 -m unittest discover -s tests -v</code></pre>
+      <p>Ao final, <code>OK</code> indica que os comportamentos esperados foram confirmados.</p>
+    </section>
+
+    <section id="codigo">
+      <h2>5. Código explicado</h2>
+      <h3><code>construir_prompt(pergunta)</code></h3>
+      <p>Remove espaços externos, rejeita uma pergunta vazia e combina a pergunta com uma instrução de idioma e estilo. Em aplicações reais, bons prompts também podem definir formato de saída e fornecer contexto.</p>
+      <h3><code>simular_resposta(prompt)</code></h3>
+      <p>Representa o local onde ocorreria a comunicação com um modelo. Aqui ela ignora o prompt e devolve uma explicação fixa, marcada de maneira visível como simulação.</p>
+      <h3><code>main(argv)</code></h3>
+      <p>Lê a pergunta informada no terminal, usa um valor padrão quando não há argumentos, chama as duas funções e imprime o resultado. O retorno <code>0</code> informa ao sistema operacional que a execução terminou normalmente.</p>
+      <p class="note">Separar responsabilidades torna o código mais fácil de compreender, testar e trocar. Para adotar uma API real no futuro, a principal mudança ficará concentrada na função de resposta.</p>
+    </section>
+
+    <section id="limites">
+      <h2>6. Limitações e segurança</h2>
+      <ul>
+        <li><strong>Verifique fatos:</strong> modelos podem inventar nomes, números, fontes e explicações.</li>
+        <li><strong>Proteja dados:</strong> não envie senhas, documentos pessoais, dados médicos ou informações empresariais sigilosas.</li>
+        <li><strong>Controle custos:</strong> APIs costumam cobrar pelo uso, frequentemente medido em tokens.</li>
+        <li><strong>Espere variação:</strong> uma mesma pergunta pode produzir respostas diferentes.</li>
+        <li><strong>Mantenha revisão humana:</strong> decisões médicas, jurídicas, financeiras e de segurança exigem especialistas.</li>
+      </ul>
+      <p class="warning"><strong>Nunca grave uma chave de API no código nem envie o arquivo <code>.env</code> ao Git.</strong> O arquivo <code>.env.example</code> contém apenas um valor fictício para documentação.</p>
+    </section>
+
+    <section id="plano">
+      <h2>7. Plano de estudo</h2>
+      <table>
+        <thead><tr><th>Etapa</th><th>Foco</th><th>Resultado esperado</th></tr></thead>
+        <tbody>
+          <tr><td>1 — Fundamentos</td><td>LLM, prompt, token, contexto e alucinação</td><td>Explicar cada conceito com suas palavras.</td></tr>
+          <tr><td>2 — Prompt</td><td>Instrução, contexto, formato e exemplos</td><td>Comparar um prompt vago com um específico.</td></tr>
+          <tr><td>3 — Python</td><td>Funções, parâmetros, retorno e terminal</td><td>Alterar o exemplo mantendo os testes verdes.</td></tr>
+          <tr><td>4 — Avaliação</td><td>Critérios, casos de teste e revisão factual</td><td>Criar uma pequena lista para avaliar respostas.</td></tr>
+          <tr><td>5 — API real</td><td>Credenciais, SDK, custo e tratamento de erro</td><td>Planejar a troca da simulação com segurança.</td></tr>
+        </tbody>
+      </table>
+      <p>Sugestão: faça uma etapa por sessão de 30 a 45 minutos. Aprender alterando e observando o comportamento costuma ser mais eficaz do que apenas ler.</p>
+    </section>
+
+    <section id="exercicios">
+      <h2>8. Exercícios</h2>
+      <ol>
+        <li>Execute o programa com três perguntas diferentes e identifique o que permanece igual na resposta.</li>
+        <li>Altere a instrução em <code>construir_prompt</code> para pedir uma resposta em tópicos.</li>
+        <li>Acrescente ao prompt a frase “Use uma analogia do cotidiano”.</li>
+        <li>Crie um teste para confirmar que essa nova instrução aparece no prompt.</li>
+        <li>Modifique a resposta simulada e observe qual teste falha antes de atualizar o comportamento esperado.</li>
+      </ol>
+      <p class="note"><strong>Regra prática:</strong> ao mudar um comportamento, escreva ou ajuste primeiro o teste que demonstra o resultado desejado; veja-o falhar; só então altere o código.</p>
+    </section>
+
+    <section id="problemas">
+      <h2>9. Solução de problemas</h2>
+      <h3><code>command not found: python3</code></h3>
+      <p>O Python não está instalado ou não está disponível no caminho do terminal. Instale Python 3.10+ pelo canal oficial de seu sistema e abra um novo terminal.</p>
+      <h3><code>can't open file 'src/exemplo_llm.py'</code></h3>
+      <p>Você provavelmente está em outra pasta. Navegue até a raiz do projeto antes de executar o comando.</p>
+      <h3>Os testes mostram <code>FAILED</code> ou <code>ERROR</code></h3>
+      <p>Leia o nome do teste e a última mensagem do erro. Confirme se o código foi salvo e se você executou o comando na raiz. Desfaça a última alteração pequena para localizar a causa.</p>
+      <h3>A resposta não muda com a pergunta</h3>
+      <p>Isso é intencional: a função atual é uma simulação fixa. Uma LLM real só será usada quando essa função for substituída por uma integração externa.</p>
+    </section>
+
+    <section id="api">
+      <h2>10. Próximo passo: API real</h2>
+      <p>Quando estiver confortável com este fluxo, a evolução natural será:</p>
+      <ol>
+        <li>escolher um provedor e ler sua documentação atual;</li>
+        <li>criar uma chave e armazená-la somente em uma variável de ambiente;</li>
+        <li>instalar o SDK oficial em um ambiente virtual;</li>
+        <li>substituir <code>simular_resposta</code> por uma função de chamada à API;</li>
+        <li>tratar falhas de rede, autenticação, limite e custo;</li>
+        <li>manter testes locais sem fazer chamadas pagas.</li>
+      </ol>
+      <p class="warning">APIs, modelos, preços e SDKs mudam. Antes de implementar essa etapa, consulte a documentação atual do provedor escolhido.</p>
+    </section>
+  </main>
+
+  <footer>
+    Laboratório LLM didático — material local, autocontido e criado para experimentação segura.
+  </footer>
+</body>
+</html>

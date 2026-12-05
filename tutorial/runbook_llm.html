@@ -68,11 +68,20 @@
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; }
     .card { padding: 1rem; border: 1px solid var(--border); border-radius: 10px; }
     .card h3 { margin-top: 0; }
+    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin: 1.5rem 0; }
+    .flow div { position: relative; padding: 1rem; text-align: center; background: #eef1ff; border-radius: 10px; }
+    .flow strong { display: block; color: var(--primary-dark); }
+    .step { margin: 1rem 0; padding: 1rem 1.2rem; border: 1px solid var(--border); border-radius: 10px; }
+    .step h3 { margin: 0 0 .5rem; }
+    .check { padding-left: 0; list-style: none; }
+    .check li { margin: .5rem 0; }
+    .check li::before { content: "✓"; margin-right: .6rem; color: #237460; font-weight: 700; }
+    .label { display: inline-block; margin-right: .4rem; padding: .1rem .55rem; color: white; background: var(--primary); border-radius: 999px; font-size: .8rem; font-weight: 700; }
     table { width: 100%; border-collapse: collapse; }
     th, td { padding: .75rem; text-align: left; border-bottom: 1px solid var(--border); }
     th { color: var(--primary-dark); }
     footer { padding: 1rem 1.25rem 3rem; color: var(--muted); }
-    @media (max-width: 620px) { nav ul { columns: 1; } table { font-size: .9rem; } }
+    @media (max-width: 700px) { nav ul { columns: 1; } .flow { grid-template-columns: 1fr; } table { font-size: .9rem; } }
   </style>
 </head>
 <body>
@@ -89,6 +98,7 @@
       <h2>Roteiro</h2>
       <ul>
         <li><a href="#objetivo">Objetivo do laboratório</a></li>
+        <li><a href="#ferramentas">Onde fazer cada ação</a></li>
         <li><a href="#conceitos">Conceitos essenciais</a></li>
         <li><a href="#preparacao">Preparação</a></li>
         <li><a href="#execucao">Primeira execução</a></li>
@@ -103,18 +113,37 @@
 
     <section id="objetivo">
       <h2>1. Objetivo do laboratório</h2>
-      <p>Você verá o caminho básico usado por quase toda aplicação com LLM:</p>
-      <ol>
-        <li>a pessoa fornece uma pergunta;</li>
-        <li>o programa transforma essa pergunta em um prompt;</li>
-        <li>o prompt seria enviado ao modelo;</li>
-        <li>o programa apresenta a resposta.</li>
-      </ol>
+      <p>Ao terminar, você saberá executar um programa Python, identificar pergunta, prompt e resposta e explicar onde uma LLM real entraria no código.</p>
+      <div class="flow" aria-label="Fluxo do laboratório">
+        <div><strong>1. Pergunta</strong>Você digita no Terminal</div>
+        <div><strong>2. Prompt</strong>Python organiza a instrução</div>
+        <div><strong>3. Modelo</strong>O laboratório simula esta etapa</div>
+        <div><strong>4. Resposta</strong>Python mostra o resultado</div>
+      </div>
       <p class="note"><strong>Neste laboratório, a etapa 3 é simulada.</strong> Isso permite estudar o fluxo sem criar conta, instalar bibliotecas ou gastar créditos.</p>
+      <h3>Como estudar</h3>
+      <ul class="check">
+        <li>Leia uma seção de cada vez.</li>
+        <li>Copie e execute os comandos apresentados.</li>
+        <li>Compare sua tela com a saída esperada.</li>
+        <li>Só avance quando o checkpoint da seção estiver concluído.</li>
+      </ul>
+    </section>
+
+    <section id="ferramentas">
+      <h2>2. Onde fazer cada ação</h2>
+      <p>Este tutorial usa três lugares diferentes. Eles não são a mesma coisa:</p>
+      <div class="cards">
+        <article class="card"><h3><span class="label">NAVEGADOR</span> Ler</h3><p>É onde este arquivo HTML está aberto. Use-o para acompanhar as instruções. Você não digita perguntas para o programa aqui.</p></article>
+        <article class="card"><h3><span class="label">TERMINAL</span> Executar</h3><p>É onde você digita comandos como <code>python3 src/exemplo_llm.py</code>. As perguntas do exercício 1 também são digitadas aqui.</p></article>
+        <article class="card"><h3><span class="label">EDITOR</span> Alterar</h3><p>Use VS Code ou outro editor de texto para abrir e modificar arquivos como <code>src/exemplo_llm.py</code>.</p></article>
+      </div>
+      <p class="warning"><strong>Antes de executar comandos:</strong> abra o Terminal na pasta que contém <code>README.md</code>, <code>src</code>, <code>tests</code> e <code>tutorial</code>. Essa pasta é chamada de <em>raiz do projeto</em>.</p>
+      <p><strong>Checkpoint:</strong> você consegue apontar onde vai ler, onde vai executar comandos e onde vai editar código.</p>
     </section>
 
     <section id="conceitos">
-      <h2>2. Conceitos essenciais</h2>
+      <h2>3. Conceitos essenciais</h2>
       <div class="cards">
         <article class="card"><h3>LLM</h3><p>Modelo treinado com grandes volumes de texto para reconhecer padrões e produzir linguagem. Em termos simples, ele prevê sequências prováveis de tokens.</p></article>
         <article class="card"><h3>Prompt</h3><p>Texto enviado ao modelo. Pode conter instrução, contexto, exemplos e a pergunta que desejamos responder.</p></article>
@@ -130,44 +159,73 @@ Use no máximo três frases e dê um exemplo simples.
 
 Pergunta: O que é uma LLM?</code></pre>
       <p>Instruções claras sobre papel, idioma, formato e tamanho reduzem ambiguidades. Elas não eliminam erros factuais.</p>
+      <p><strong>Checkpoint:</strong> explique com suas palavras a diferença entre a pergunta do usuário e o prompt completo enviado ao modelo.</p>
     </section>
 
     <section id="preparacao">
-      <h2>3. Preparação</h2>
-      <p>Abra um terminal na pasta raiz do projeto e confira o Python:</p>
+      <h2>4. Preparação do ambiente</h2>
+      <div class="step">
+        <h3>Passo 1 — Abra o Terminal na raiz do projeto</h3>
+        <p>Se estiver usando o VS Code, abra a pasta do projeto e escolha <strong>Terminal → Novo Terminal</strong>. O Terminal normalmente será aberto na pasta correta.</p>
+      </div>
+      <div class="step">
+        <h3>Passo 2 — Confira o Python</h3>
       <pre><code>python3 --version</code></pre>
-      <p>Use Python 3.10 ou superior. Este projeto não precisa instalar pacotes: o arquivo <code>requirements.txt</code> existe apenas para tornar isso explícito.</p>
-      <p>Confira a estrutura principal:</p>
+        <p>O resultado deve ser parecido com <code>Python 3.10.0</code> ou uma versão maior.</p>
+      </div>
+      <div class="step">
+        <h3>Passo 3 — Reconheça os arquivos</h3>
       <pre><code>src/exemplo_llm.py
 tests/test_exemplo_llm.py
 tutorial/runbook_llm.html</code></pre>
+        <p><code>src</code> guarda o programa, <code>tests</code> verifica o comportamento e <code>tutorial</code> guarda esta página.</p>
+      </div>
+      <p>Não é necessário instalar pacotes. Este projeto usa somente recursos que já acompanham o Python.</p>
+      <p><strong>Checkpoint:</strong> o comando de versão funcionou e mostrou Python 3.10 ou superior.</p>
     </section>
 
     <section id="execucao">
-      <h2>4. Primeira execução</h2>
-      <p>Execute com a pergunta padrão:</p>
+      <h2>5. Primeira execução guiada</h2>
+      <h3>Passo 1 — Execute a pergunta padrão</h3>
       <pre><code>python3 src/exemplo_llm.py</code></pre>
-      <p>Depois experimente uma pergunta própria:</p>
+      <p>Você deverá ver algo parecido com:</p>
+      <pre><code>=== PERGUNTA ===
+O que é uma LLM?
+
+=== PROMPT ENVIADO ===
+Responda de forma simples e didática, em português do Brasil.
+Pergunta: O que é uma LLM?
+
+=== RESPOSTA SIMULADA ===
+[SIMULAÇÃO LOCAL] Esta resposta não foi gerada por uma LLM real.</code></pre>
+      <h3>Passo 2 — Faça uma pergunta própria</h3>
       <pre><code>python3 src/exemplo_llm.py "Explique o que é um prompt"</code></pre>
-      <p>A saída é dividida em <strong>PERGUNTA</strong>, <strong>PROMPT ENVIADO</strong> e <strong>RESPOSTA SIMULADA</strong>. Essa separação ajuda a visualizar cada parte do fluxo.</p>
-      <h3>Execute os testes</h3>
+      <p>As aspas mantêm todas as palavras juntas como uma única pergunta. Observe que a seção <strong>PERGUNTA</strong> muda e a seção <strong>PROMPT ENVIADO</strong> incorpora o novo texto.</p>
+      <h3>Passo 3 — Execute os testes</h3>
       <pre><code>python3 -m unittest discover -s tests -v</code></pre>
-      <p>Ao final, <code>OK</code> indica que os comportamentos esperados foram confirmados.</p>
+      <p>Cada linha terminada em <code>ok</code> é um comportamento aprovado. Ao final, <code>OK</code> significa que todos passaram.</p>
+      <p><strong>Checkpoint:</strong> você viu as três seções da saída e os quatro testes terminaram com <code>OK</code>.</p>
     </section>
 
     <section id="codigo">
-      <h2>5. Código explicado</h2>
+      <h2>6. Código explicado sem pressa</h2>
+      <p>Abra <code>src/exemplo_llm.py</code> no editor. O programa foi separado em três pequenas responsabilidades:</p>
       <h3><code>construir_prompt(pergunta)</code></h3>
       <p>Remove espaços externos, rejeita uma pergunta vazia e combina a pergunta com uma instrução de idioma e estilo. Em aplicações reais, bons prompts também podem definir formato de saída e fornecer contexto.</p>
+      <pre><code>pergunta_limpa = pergunta.strip()
+if not pergunta_limpa:
+    raise ValueError("A pergunta não pode estar vazia.")</code></pre>
+      <p><code>strip()</code> remove espaços no começo e no fim. O <code>if</code> impede que o programa aceite apenas espaços como pergunta.</p>
       <h3><code>simular_resposta(prompt)</code></h3>
       <p>Representa o local onde ocorreria a comunicação com um modelo. Aqui ela ignora o prompt e devolve uma explicação fixa, marcada de maneira visível como simulação.</p>
       <h3><code>main(argv)</code></h3>
       <p>Lê a pergunta informada no terminal, usa um valor padrão quando não há argumentos, chama as duas funções e imprime o resultado. O retorno <code>0</code> informa ao sistema operacional que a execução terminou normalmente.</p>
       <p class="note">Separar responsabilidades torna o código mais fácil de compreender, testar e trocar. Para adotar uma API real no futuro, a principal mudança ficará concentrada na função de resposta.</p>
+      <p><strong>Checkpoint:</strong> localize no arquivo a função que monta o prompt e a função que simula a resposta.</p>
     </section>
 
     <section id="limites">
-      <h2>6. Limitações e segurança</h2>
+      <h2>7. Limitações e segurança</h2>
       <ul>
         <li><strong>Verifique fatos:</strong> modelos podem inventar nomes, números, fontes e explicações.</li>
         <li><strong>Proteja dados:</strong> não envie senhas, documentos pessoais, dados médicos ou informações empresariais sigilosas.</li>
@@ -179,7 +237,7 @@ tutorial/runbook_llm.html</code></pre>
     </section>
 
     <section id="plano">
-      <h2>7. Plano de estudo</h2>
+      <h2>8. Plano de estudo</h2>
       <table>
         <thead><tr><th>Etapa</th><th>Foco</th><th>Resultado esperado</th></tr></thead>
         <tbody>
@@ -194,7 +252,7 @@ tutorial/runbook_llm.html</code></pre>
     </section>
 
     <section id="exercicios">
-      <h2>8. Exercícios</h2>
+      <h2>9. Exercícios passo a passo</h2>
       <p>Faça os exercícios a partir da <strong>raiz do projeto</strong>. Nos exemplos abaixo, as perguntas são digitadas no <strong>Terminal</strong>, depois de <code>python3 src/exemplo_llm.py</code>.</p>
       <h3>Exercício 1 — Faça perguntas pelo Terminal</h3>
       <p>Execute um comando por vez:</p>
@@ -202,18 +260,19 @@ tutorial/runbook_llm.html</code></pre>
 python3 src/exemplo_llm.py "O que é um prompt?"
 python3 src/exemplo_llm.py "Para que serve uma LLM?"</code></pre>
       <p>As perguntas aparecem na saída, mas a explicação principal permanece igual porque este laboratório ainda usa uma resposta fixa simulada. Esse é o comportamento que você deve identificar.</p>
+      <p><strong>Verificação:</strong> em cada execução, confira se sua pergunta aparece em <strong>PERGUNTA</strong> e em <strong>PROMPT ENVIADO</strong>.</p>
       <h3>Exercícios 2 a 5 — Altere os arquivos</h3>
-      <ol>
-        <li>Abra <code>src/exemplo_llm.py</code> em um editor e altere a instrução da função <code>construir_prompt</code> para pedir uma resposta em tópicos.</li>
-        <li>No mesmo arquivo e função, acrescente ao prompt a frase “Use uma analogia do cotidiano”.</li>
-        <li>Abra <code>tests/test_exemplo_llm.py</code> e crie um teste para confirmar que a nova instrução aparece no prompt.</li>
-        <li>Em <code>src/exemplo_llm.py</code>, modifique o texto fixo de <code>simular_resposta</code>. Depois execute <code>python3 -m unittest discover -s tests -v</code> e observe qual teste falha antes de atualizar o resultado esperado.</li>
-      </ol>
+      <div class="step"><h3>2 — Peça uma resposta em tópicos</h3><p><strong>Onde:</strong> editor, arquivo <code>src/exemplo_llm.py</code>, função <code>construir_prompt</code>.</p><p><strong>Ação:</strong> acrescente “Organize a resposta em três tópicos.” à instrução.</p><p><strong>Verificação:</strong> execute novamente o programa e procure a nova frase em <strong>PROMPT ENVIADO</strong>.</p></div>
+      <div class="step"><h3>3 — Peça uma analogia</h3><p><strong>Onde:</strong> no mesmo arquivo e função.</p><p><strong>Ação:</strong> acrescente “Use uma analogia do cotidiano.”</p><p><strong>Verificação:</strong> execute o programa e confirme que as duas novas instruções aparecem no prompt.</p></div>
+      <div class="step"><h3>4 — Proteja a mudança com um teste</h3><p><strong>Onde:</strong> editor, arquivo <code>tests/test_exemplo_llm.py</code>.</p><p><strong>Ação:</strong> acrescente uma asserção que procure a frase nova no prompt.</p><pre><code>self.assertIn("Use uma analogia do cotidiano.", prompt)</code></pre><p><strong>Verificação:</strong> execute <code>python3 -m unittest discover -s tests -v</code> e procure <code>OK</code>.</p></div>
+      <div class="step"><h3>5 — Observe um teste detectar uma mudança</h3><p><strong>Onde:</strong> função <code>simular_resposta</code> em <code>src/exemplo_llm.py</code>.</p><p><strong>Ação:</strong> remova temporariamente o texto <code>SIMULAÇÃO LOCAL</code>, salve e execute os testes. Um teste deverá falhar porque essa identificação é obrigatória. Recoloque o texto e execute novamente; os testes devem voltar a mostrar <code>OK</code>.</p></div>
       <p class="note"><strong>Regra prática:</strong> ao mudar um comportamento, escreva ou ajuste primeiro o teste que demonstra o resultado desejado; veja-o falhar; só então altere o código.</p>
     </section>
 
     <section id="problemas">
-      <h2>9. Solução de problemas</h2>
+      <h2>10. Solução de problemas</h2>
+      <h3>Não sei se estou na raiz do projeto</h3>
+      <p>No Terminal, execute <code>pwd</code> no macOS/Linux ou <code>cd</code> no Windows. A pasta correta deve conter <code>README.md</code> e as pastas <code>src</code>, <code>tests</code> e <code>tutorial</code>.</p>
       <h3><code>command not found: python3</code></h3>
       <p>O Python não está instalado ou não está disponível no caminho do terminal. Instale Python 3.10+ pelo canal oficial de seu sistema e abra um novo terminal.</p>
       <h3><code>can't open file 'src/exemplo_llm.py'</code></h3>
@@ -225,7 +284,7 @@ python3 src/exemplo_llm.py "Para que serve uma LLM?"</code></pre>
     </section>
 
     <section id="api">
-      <h2>10. Próximo passo: API real</h2>
+      <h2>11. Próximo passo: API real</h2>
       <p>Quando estiver confortável com este fluxo, a evolução natural será:</p>
       <ol>
         <li>escolher um provedor e ler sua documentação atual;</li>
